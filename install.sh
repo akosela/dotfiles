@@ -12,6 +12,7 @@ curl -fsSL $url/.mailrc > .mailrc.ak
 curl -fsSL $url/.tmux.conf > .tmux.conf.ak
 curl -fsSL $url/.gitconfig > .gitconfig.ak
 curl -fsSL $url/.inputrc > .inputrc.ak
+curl -fsSL $url/AGENTS.md > AGENTS.md.ak
 
 if [ -e .Xresources ]; then
   cp .Xresources .Xresources.bak
@@ -57,5 +58,10 @@ if [ -e .inputrc ]; then
   cp .inputrc .inputrc.bak
 fi
 mv .inputrc.ak .inputrc
+
+if [ -e .codex/AGENTS.md ]; then
+  cp .codex/AGENTS.md .codex/AGENTS.md.bak
+fi
+mv AGENTS.md.ak .codex/AGENTS.md
 
 echo "github.com/akosela/dotfiles installed successfully."
